@@ -1,0 +1,16 @@
+{
+  "name": "示例地图 1v1",
+  "credit_type": "int",
+  "tick_interval": 0.5,
+  "start_credits": 4000,
+  "cap": 999999,
+  "income_sources": [
+    {"id": "中央资源点", "rate_each": 1.2, "count": 2, "active": true},
+    {"id": "分矿资源点", "rate_each": 0.8, "count": 1, "active": true}
+  ],
+  "unit_costs": {
+    "建造者": 500,
+    "小坦克": 800,
+    "直升机": 1500
+  }
+}
