@@ -1,5 +1,15 @@
 # 更新日志
 
+## 0.1.1
+
+打磨版本：
+
+- 新增 `.gitattributes`：统一 LF 换行，`.bat` 保持 CRLF。
+- 新增 `examples/events_example.jsonl`：事件流示例。
+- 新增英文简介 `README.en.md`。
+- `rw_app.py` 解释汇总页改用队列回传结果，不再在子线程里直接操作 Tk 对象。
+- 版本号在 `pyproject.toml` 与 `rwkit.__version__` 同步为 0.1.1。
+
 ## 0.1.0
 
 首个可发布版本。

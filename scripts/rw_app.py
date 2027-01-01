@@ -649,7 +649,9 @@ class AssistantTab(ttk.Frame):
 
     def __init__(self, master):
         super().__init__(master, padding=10)
+        self.queue = queue.Queue()
         self._build()
+        self.after(120, self._drain)
 
     def _build(self):
         top = ttk.Frame(self)
@@ -703,9 +705,17 @@ class AssistantTab(ttk.Frame):
         def work():
             model = LocalModel(endpoint=endpoint, model=model_name) if use_model else None
             result = explain(records, model)
-            self.after(0, lambda: self._show(result))
+            self.queue.put(result)
 
         threading.Thread(target=work, daemon=True).start()
+
+    def _drain(self):
+        try:
+            while True:
+                self._show(self.queue.get_nowait())
+        except queue.Empty:
+            pass
+        self.after(120, self._drain)
 
     def _show(self, result):
         summary = result["summary"]

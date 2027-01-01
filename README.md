@@ -4,6 +4,8 @@
 > 内存扫描 / 改写 / 冻结、按地图数据重算金钱、特征码寻址、代码完整性、状态快照、
 > 审计日志和本地小模型解释，全收在一个 tkinter 窗口里。
 
+English: [README.en.md](README.en.md)
+
 ## 这是什么
 
 - 面向《铁锈战争》的本机工具集：既能扫描、改写、冻结内存数值，也提供一套
@@ -52,9 +54,9 @@ rusted-warfare-toolkit/
 │  └─ assistant.py   解释助手: 本地模型调用 + 模板回退
 ├─ scripts/          CLI / GUI / 反外挂 / Frida 的入口脚本
 ├─ tests/            unittest 单元测试
-├─ examples/         地图档案与 credits feed 示例
+├─ examples/         地图档案、credits feed 与事件流示例
 ├─ docs/                  ARCHITECTURE.md（模块关系）、GITHUB_ABOUT.md（仓库介绍文案）
-├─ README.md / CHANGELOG.md / CONTRIBUTING.md
+├─ README.md / README.en.md / CHANGELOG.md / CONTRIBUTING.md / .gitattributes
 ├─ run_gui.bat       双击启动图形版
 ├─ run_app.bat       双击启动防护应用
 ├─ pyproject.toml    打包元数据 (包名 rwkit)
@@ -179,6 +181,8 @@ python scripts/rw_money_guard.py --pid 12345 --addr 0x1A2B3C4 --events events.js
 {"type": "spend", "amount": 500, "reason": "建造者"}
 {"type": "earn", "amount": 120, "reason": "出售"}
 ```
+
+现成的示例文件在 `examples/events_example.jsonl`。
 
 容差规则改为「固定容差 + 本轮收入上限」：`tolerance + 收入速率 × 这一轮经过的秒数`，
 不再按余额百分比放大。`run_guard(clock=...)` 可以注入游戏 tick 时间，暂停时账本不增长。
