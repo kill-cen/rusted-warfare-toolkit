@@ -9,6 +9,8 @@
 - 新增英文简介 `README.en.md`。
 - `rw_app.py` 解释汇总页改用队列回传结果，不再在子线程里直接操作 Tk 对象。
 - 版本号在 `pyproject.toml` 与 `rwkit.__version__` 同步为 0.1.1。
+- 新增 GitHub Pages 项目主页 `docs/index.html`。
+- 新增 Issue 模板 `.github/ISSUE_TEMPLATE/`。
 
 ## 0.1.0
 

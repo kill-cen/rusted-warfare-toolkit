@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rwkit — 铁锈战争本地工具套件</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 48px 20px 64px;
+    font: 16px/1.7 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: #f6f8fa; color: #1f2328;
+  }
+  main { max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 40px; margin: 0 0 4px; letter-spacing: .5px; }
+  .sub { margin: 0 0 20px; color: #57606a; font-size: 18px; }
+  h2 { margin: 32px 0 8px; font-size: 22px; }
+  a { color: #0969da; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .links a { margin-right: 14px; font-weight: 600; }
+  ul { padding-left: 22px; }
+  code { font-family: ui-monospace, Consolas, "Courier New", monospace; }
+  pre {
+    background: #0d1117; color: #e6edf3; padding: 14px 16px;
+    border-radius: 8px; overflow: auto; font-size: 14px;
+  }
+  .card {
+    background: #fff; border: 1px solid #d0d7de; border-radius: 10px;
+    padding: 20px 24px;
+  }
+  footer { margin-top: 40px; color: #57606a; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>rwkit</h1>
+  <p class="sub">《铁锈战争 (Rusted Warfare)》本地工具套件：内存扫描 / 改写 / 冻结 + 按地图重算金钱的反外挂校验原型。</p>
+  <p class="links">
+    <a href="https://github.com/kill-cen/rusted-warfare-toolkit">GitHub 仓库</a>
+    <a href="https://github.com/kill-cen/rusted-warfare-toolkit#readme">说明文档</a>
+    <a href="https://github.com/kill-cen/rusted-warfare-toolkit/releases">下载 Release</a>
+  </p>
+
+  <h2>这是什么</h2>
+  <div class="card">
+    <ul>
+      <li><strong>内存工具</strong>：扫描数值、缩小候选、改写或冻结；纯 ctypes，Windows 适用，Android 提供 Frida 脚本。</li>
+      <li><strong>金钱权威校验</strong>：不信任内存里的数字，按地图规则重算期望值并核对，异常直接拒绝并可回写。</li>
+      <li><strong>防护工具</strong>：特征码寻址、代码段 SHA-256 完整性、状态快照、JSONL 审计日志。</li>
+      <li><strong>解释助手</strong>：确定性统计 + 本地小模型翻译成中文说明，只解释不判定，失败自动回退模板。</li>
+    </ul>
+  </div>
+
+  <h2>五合一图形应用</h2>
+  <ul>
+    <li>经济校验</li>
+    <li>签名寻址</li>
+    <li>完整性</li>
+    <li>快照</li>
+    <li>解释汇总</li>
+  </ul>
+
+  <h2>快速开始</h2>
+  <pre><code>python scripts/rw_app.py            # 五个标签页的图形应用
+python scripts/rw_cheat_cli.py      # 内存扫描命令行
+python scripts/rw_money_guard.py --demo
+python scripts/rw_summary.py guard.jsonl
+python -m unittest discover -s tests -v</code></pre>
+
+  <footer>
+    MIT 许可 · <a href="https://github.com/kill-cen/rusted-warfare-toolkit/blob/main/README.md">README</a> ·
+    <a href="../README.md">README.md</a>
+  </footer>
+</main>
+</body>
+</html>

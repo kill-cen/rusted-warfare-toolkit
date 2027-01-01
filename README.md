@@ -6,6 +6,8 @@
 
 English: [README.en.md](README.en.md)
 
+项目主页: <https://kill-cen.github.io/rusted-warfare-toolkit/>
+
 ## 这是什么
 
 - 面向《铁锈战争》的本机工具集：既能扫描、改写、冻结内存数值，也提供一套
